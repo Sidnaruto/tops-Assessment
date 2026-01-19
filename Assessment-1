@@ -1,0 +1,67 @@
+#include <stdio.h>
+
+int main() {
+    int choice, quantity;
+    char moreOrders;
+    int totalAmount = 0;   
+
+    
+    do {
+        // Display Menu
+        printf("\n====== Food Menu ======\n");
+        printf("1. Pizza   - Rs 180/pcs\n");
+        printf("2. Burger  - Rs 100/pcs\n");
+        printf("3. Dosa    - Rs 120/pcs\n");
+        printf("4. Idli    - Rs 50/pcs\n");
+        printf("=======================\n");
+
+        
+        printf("Please enter your choice (1-4): ");
+        scanf("%d", &choice);
+
+        
+        printf("Enter the quantity: ");
+        scanf("%d", &quantity);
+
+        
+        int amount = 0;
+        switch(choice) {
+            case 1:
+                printf("You have selected Pizza.\n");
+                amount = 180 * quantity;
+                break;
+            case 2:
+                printf("You have selected Burger.\n");
+                amount = 100 * quantity;
+                break;
+            case 3:
+                printf("You have selected Dosa.\n");
+                amount = 120 * quantity;
+                break;
+            case 4:
+                printf("You have selected Idli.\n");
+                amount = 50 * quantity;
+                break;
+            default:
+                printf("Invalid choice! Please select from 1-4.\n");
+                amount = 0;
+        }
+
+        
+        totalAmount += amount;
+        printf("Amount for this order: Rs %d\n", amount);
+        printf("Total Amount so far: Rs %d\n", totalAmount);
+
+        
+        printf("Do you want to place more orders? (y/n): ");
+        scanf(" %c", &moreOrders);  
+
+    } while(moreOrders == 'y' || moreOrders == 'Y');
+
+  
+    printf("\n====== Final Bill ======\n");
+    printf("Total Amount to be paid: Rs %d\n", totalAmount);
+    printf("========================\n");
+
+    return 0;
+}
